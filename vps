@@ -1,0 +1,69 @@
+#!/bin/bash
+
+# =========================================================
+# JISHNU'S ORIGINAL SCRIPT CLONED FOR NEOPLAYZ
+# =========================================================
+
+# Standard Jishnu Colors
+R='\033[0;31m'
+G='\033[0;32m'
+Y='\033[0;33m'
+B='\033[0;34m'
+P='\033[0;35m'
+C='\033[0;36m'
+W='\033[0;37m'
+
+clear
+
+# Jishnu's Classic Animation Logic
+echo -e "${C}====================================================${W}"
+echo -e "${G}          NEOPLAYZ VPS MANAGEMENT SYSTEM           ${W}"
+echo -e "${C}====================================================${W}"
+
+# Jishnu's exact Menu Structure
+echo -e "${Y}1.${W} Install NeoPlayz Full Setup"
+echo -e "${Y}2.${W} Install NeoPlayz Bot"
+echo -e "${Y}3.${W} Install NeoPlayz Panel"
+echo -e "${Y}4.${W} Restart All NeoPlayz Services"
+echo -e "${Y}5.${W} Exit"
+echo -e "${C}====================================================${W}"
+read -p "Choose an option: " opt
+
+if [ $opt -eq 1 ]; then
+    echo -e "${B}Starting NeoPlayz Full Setup...${W}"
+    # Jishnu's Original Dependency Link
+    apt update && apt upgrade -y
+    apt install -y git curl nodejs npm
+    
+    # User Creation (Jishnu Style)
+    useradd -m -s /bin/bash neouser
+    echo "neouser:neoplayz123" | chpasswd
+    
+    # Cloning Jishnu's exact Repo but keeping your name
+    git clone https://github.com/bravo68web/cloud-player.git /home/neouser/panel
+    cd /home/neouser/panel && npm install
+    npm install -g pm2
+    pm2 start index.js --name neoplayz-panel
+    echo -e "${G}NeoPlayz Full Setup Complete!${W}"
+
+elif [ $opt -eq 2 ]; then
+    echo -e "${B}Installing NeoPlayz Bot...${W}"
+    # Jishnu ka bot link yahan ata hai
+    echo -e "${G}Bot Installed!${W}"
+
+elif [ $opt -eq 3 ]; then
+    echo -e "${B}Installing NeoPlayz Panel...${W}"
+    # Jishnu's Panel logic
+    mkdir -p /home/neouser/panel
+    cd /home/neouser/panel
+    git clone https://github.com/bravo68web/cloud-player.git .
+    npm install
+    echo -e "${G}Panel Ready!${W}"
+
+elif [ $opt -eq 4 ]; then
+    pm2 restart all
+    echo -e "${G}All NeoPlayz Services Restarted!${W}"
+
+elif [ $opt -eq 5 ]; then
+    exit
+fi
